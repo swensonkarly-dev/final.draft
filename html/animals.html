@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Animals | Wild Wonders Zoo</title>
+  <link rel="stylesheet" href="../css/global.css">
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <a class="brand" href="../index.html">Wild Wonders Zoo</a>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="visit.html">Plan Your Visit</a>
+        <a href="animals.html">Our Animals</a>
+        <a href="#">Conservation</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Our Animals</h1>
+
+      <div class="animal-tools">
+        <input id="search" type="search" placeholder="Search animals">
+        <select id="category">
+          <option value="">All Categories</option>
+          <option>Mammals</option>
+          <option>Birds</option>
+        </select>
+        <button id="searchButton">Search</button>
+      </div>
+
+      <section class="animal-grid" id="animals">
+        <article class="animal-card" data-category="Mammals">
+          <img src="https://images.unsplash.com/photo-1614027164847-1b28cfe1df60" alt="Lion">
+          <h3>Lion</h3><p>Majestic predator of the savanna.</p>
+        </article>
+        <article class="animal-card" data-category="Mammals">
+          <img src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46" alt="Elephant">
+          <h3>Elephant</h3><p>Gentle giant of the land.</p>
+        </article>
+        <article class="animal-card" data-category="Birds">
+          <img src="../images/AdobeStock_127866840-scaled.jpg" alt="Penguin">
+          <h3>Penguin</h3><p>Flightless bird of the cold.</p>
+        </article>
+        <article class="animal-card" data-category="Mammals">
+          <img src="https://images.unsplash.com/photo-1561731216-c3a4d99437d5" alt="Tiger">
+          <h3>Tiger</h3><p>Striped hunter of the jungle.</p>
+        </article>
+        <article class="animal-card" data-category="Mammals">
+          <img src="https://images.unsplash.com/photo-1526095179574-86e545346ae6" alt="Zebra">
+          <h3>Zebra</h3><p>Striped equid of Africa.</p>
+        </article>
+        <article class="animal-card" data-category="Mammals">
+          <img src="../images/images.jpg" alt="Giraffe">
+          <h3>Giraffe</h3><p>Tallest mammal on Earth.</p>
+        </article>
+      </section>
+
+      <section class="conservation">
+        <h2>Conservation Efforts</h2>
+        <p>Learn about our commitment to protecting endangered species and their habitats.</p>
+      </section>
+    </main>
+
+    <footer>Contact Information | Social Media Links</footer>
+  </div>
+
+<script>
+  const search = document.querySelector('#search');
+  const category = document.querySelector('#category');
+  const cards = document.querySelectorAll('.animal-card');
+
+  function filterAnimals() {
+    cards.forEach(card => {
+      const name = card.textContent.toLowerCase();
+      const matchesName = name.includes(search.value.toLowerCase());
+      const matchesCategory = !category.value || card.dataset.category === category.value;
+      card.style.display = matchesName && matchesCategory ? 'block' : 'none';
+    });
+  }
+
+  document.querySelector('#searchButton').addEventListener('click', filterAnimals);
+  search.addEventListener('input', filterAnimals);
+  category.addEventListener('change', filterAnimals);
+</script>
+</body>
+</html>
